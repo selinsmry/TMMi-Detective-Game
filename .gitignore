@@ -1,0 +1,4 @@
+backup-v*/
+.claude/
+.vscode/
+.DS_Store

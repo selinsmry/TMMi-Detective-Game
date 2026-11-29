@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Assessor's Desk — TMMi Level 3 & TAMAR</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">AD</div>
+    <div><h1>The Assessor's Desk</h1><small>TMMi Level 3 &amp; TAMAR · CO1 G05</small></div></div>
+  <div class="progress" aria-label="Progress"><div class="bar"><i id="progBar"></i></div><span id="progText"></span></div>
+  <div class="hud" id="hud"></div>
+  <button class="tb-btn hidden" id="btnRestart" type="button">↺ Start over</button>
+  <button class="tb-btn" id="btnSound" type="button" aria-label="Sound on or off"></button>
+  <button class="tb-btn" id="btnGuide" type="button">📘 Field Guide</button>
+</header>
+
+<nav id="caseMap" class="case-map" aria-label="Case map"></nav>
+
+<main class="wrap">
+  <div id="app" aria-live="polite"></div>
+  <footer>
+    SENG 440 · TMMi Learning Material · CO1 G05 · Case and company are fictional ·
+    References: TMMi Framework v2.0, TAMAR R1.3 ·
+    <button type="button" id="btnInstr">Instructor view</button>
+    <span id="pinBox" class="pin-box hidden"><input id="pinInput" type="password" placeholder="PIN" aria-label="Instructor PIN"><button class="tb-btn" id="pinGo" type="button">Open</button></span>
+  </footer>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="panel" id="modalBody"></div></div>
+
+<script src="js/content.js"></script>
+<script src="js/game.js"></script>
+<script src="js/art.js"></script>
+<script src="js/cases.js"></script>
+<script src="js/detective.js"></script>
+<script src="js/plain.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>

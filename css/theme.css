@@ -1,0 +1,296 @@
+/* The Assessor's Desk — "case file" theme. System fonts only, so the game still works offline. */
+:root{
+  --paper:#f1e6cc; --paper-2:#e6d7b4; --ink:#2a211a; --muted:#665641; --line:#c4ae84;
+  --accent:#9e2b20; --accent-2:#741c14; --info:#2c4a5e; --info-bg:#e2dcc6;
+  --sheet:#fbf5e4; --kraft:#c9a46a; --night:#15110f;
+  --font:"Avenir Next",Avenir,"Segoe UI",Verdana,sans-serif;
+  --serif:Charter,"Sitka Text",Cambria,Georgia,serif;
+  --hand:var(--font);
+  --radius:3px;
+}
+html{background:var(--night)}
+body{background:var(--night);font-size:16.5px;
+  background-image:radial-gradient(ellipse 900px 520px at 50% -60px,rgba(255,205,120,.3),transparent 70%),
+    repeating-linear-gradient(91deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px),
+    linear-gradient(#2b1f17,#15110f 75%)}
+
+/* header */
+.topbar{border-bottom:1px solid rgba(232,207,160,.2);margin-bottom:14px}
+.brand .logo{background:transparent;border:3px double #e0665a;color:#e0665a;border-radius:50%;width:44px;height:44px;rotate:-10deg;font-family:var(--serif)}
+.brand h1{font-size:21px;letter-spacing:1px;text-transform:uppercase;color:#f1e6cc}
+.brand small{font-family:var(--serif);letter-spacing:.5px}
+.tb-btn{border-radius:2px;font-family:var(--serif);background:transparent;border:1px solid rgba(232,207,160,.4)}
+.progress .bar,.xpbar{border-radius:0}
+.rank b,.stat,.progress span{font-family:var(--serif)}
+
+/* the case folder */
+.panel{position:relative;border-radius:2px 10px 6px 6px;padding:28px 32px;border:1px solid #8d6f41;
+  background:var(--paper) radial-gradient(circle at 85% 8%,transparent 46px,rgba(140,90,40,.09) 48px 52px,transparent 54px);
+  box-shadow:0 1px 0 #fff6 inset,0 0 60px rgba(120,80,30,.18) inset,6px 6px 0 -1px var(--kraft),0 22px 40px rgba(0,0,0,.55)}
+.desk{margin-top:30px}
+.desk .panel::before{content:"CONFIDENTIAL · PINECREST";position:absolute;top:-25px;left:-1px;height:25px;padding:5px 18px 0;
+  background:var(--kraft);color:#3d2a10;font:700 11px var(--serif);letter-spacing:2px;border-radius:8px 8px 0 0}
+.panel h2{font-size:27px;line-height:1.25;letter-spacing:.3px}
+.panel h3{border-bottom:2px solid var(--line);padding-bottom:3px;text-transform:uppercase;font-size:15px;letter-spacing:1.5px}
+.kicker{font-family:var(--serif);color:var(--accent);letter-spacing:2px}
+.hero h2{font-size:clamp(28px,6vw,46px);text-transform:uppercase;letter-spacing:2px;border-bottom:4px double var(--ink);padding-bottom:8px}
+.tag,.tag.lo{border-radius:0;background:transparent;border:1px solid var(--muted);color:var(--muted);font-family:var(--serif)}
+
+/* paper sheets */
+.brief,.opt,.match-row,.tq,.caselist .caserow,.mission,.kpi,.feedback,.icard,.bin,table.res-table,.fg-pa,.badge,.timeline{background:var(--sheet);border-radius:2px}
+.brief{border:none;border-left:5px solid var(--accent);box-shadow:0 3px 8px rgba(60,40,10,.18)}
+.opt{border:1px solid var(--line);box-shadow:0 2px 0 var(--line);transition:translate .12s}
+.opt:hover{translate:4px 0;border-color:var(--accent)}
+.opt.sel{background:#f6e4d2;border:2px solid var(--accent)}
+.mission{position:relative;border:1px solid var(--line);box-shadow:0 6px 12px rgba(60,40,10,.25);rotate:-1.5deg;padding-top:18px}
+.mission:nth-child(2){rotate:1.2deg}
+.mission:nth-child(3){rotate:-.6deg}
+.mission::before,.brief{position:relative}
+.mission::before{content:"";position:absolute;top:-9px;left:calc(50% - 32px);width:64px;height:18px;background:rgba(214,190,130,.75);rotate:-3deg}
+.mission b{font-family:var(--serif)}
+summary{font-size:16px;letter-spacing:.5px}
+
+/* buttons */
+.btn{font-family:var(--serif);border-radius:2px;letter-spacing:.5px}
+.btn.big{text-transform:uppercase;border:2px solid var(--accent-2);box-shadow:4px 4px 0 var(--ink)}
+.btn.big:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.big:disabled{background:#b8a988;border-color:#a3926f;box-shadow:none}
+.btn.ghost{border:1px dashed var(--muted)}
+.rbtn{border-radius:50%;width:54px;height:54px;border:3px double var(--accent);color:var(--accent);background:var(--sheet)}
+input[type=text],input[type=number]{background:var(--sheet);border:none;border-bottom:3px solid var(--ink);border-radius:0;font-family:var(--serif);font-size:18px}
+
+/* evidence, documents, notebook */
+.drawer h4{font-family:var(--serif)}
+.ev-card{border-radius:2px;border-left-width:8px;border-left-color:var(--kraft);background:var(--sheet)}
+.ev-card .ev-id{font-family:var(--serif)}
+.ev-body,.ev-card .ev-body{background:var(--sheet)}
+.doc{background:#fffaee;border-radius:1px;border:none;box-shadow:0 1px 0 #d8c79e,4px 4px 0 #e9dcbb,0 12px 22px rgba(60,40,10,.3)}
+.doc-h{font-family:var(--serif);border-bottom:3px double var(--line)}
+.doc .line.found{background:linear-gradient(104deg,#ffe45c 0%,#ffd93b 98%,transparent 100%)}
+.object{background:var(--sheet);border-radius:1px}
+.object b,.object small,.object em{font-family:var(--serif)}
+.object span{filter:sepia(.55) saturate(.9)}
+.notebook{border-radius:2px;padding:12px 14px 12px 34px;box-shadow:0 8px 16px rgba(60,40,10,.25);
+  background:linear-gradient(90deg,transparent 24px,#d1776b 24px 26px,transparent 26px),repeating-linear-gradient(#fbf3c9 0 29px,#cfc59a 29px 30px)}
+.notebook h4{font-family:var(--hand);font-size:21px}
+.note,.note.blank{background:transparent;box-shadow:none;border:none;border-radius:0;font-family:var(--hand);font-size:17px;padding:3px 0;margin:2px 0;color:#1f2f63}
+.note b,.note em{font-family:var(--serif);font-size:13px}
+.note.pick{border:1px dashed #8d7b4c;padding:6px 10px;background:#fffbe6}
+.say{font-family:var(--serif)}
+
+/* suspects */
+.suspect{background:#120e0c radial-gradient(ellipse at 12% 0%,rgba(255,214,140,.45),transparent 55%);border-radius:2px;border:6px solid #3a2a1c}
+.suspect .face{background:repeating-linear-gradient(#d9ceb4 0 13px,#8d8068 13px 14px);padding:10px 8px 4px;filter:sepia(.35);border:4px solid var(--sheet);rotate:-2deg}
+.bubble{border-radius:2px;background:var(--sheet)}
+.bubble b{font-family:var(--serif);text-transform:uppercase;font-size:13px;letter-spacing:1px;color:var(--accent)}
+.ada-face{border-radius:2px;border:4px solid #fffaee;box-shadow:0 3px 8px rgba(0,0,0,.3);rotate:-3deg;filter:sepia(.3)}
+.ada-say{border-radius:2px;border-left:4px solid var(--info)}
+.ada-say>b{font-family:var(--serif)}
+
+/* map: pinned cards joined by red string */
+.map-room{position:relative;background:transparent;gap:12px}
+.map-room::before{content:"";position:absolute;left:30px;right:20px;top:50%;height:2px;background:#b8362a}
+.node{position:relative;background:#3a2c20;border-radius:2px;font-family:var(--serif);border-color:#8d6f41}
+.node:disabled{opacity:1;color:#8f7f66}
+.node.done{background:var(--sheet);color:var(--ink);border-color:var(--sheet)}
+.node[aria-current="true"]{background:var(--accent);color:#fff;border-color:#f1e6cc;rotate:-4deg}
+
+/* stamps, verdict, modal */
+.stamp{font-family:var(--serif);border-radius:4px;mix-blend-mode:multiply}
+.xp-total{font-family:var(--serif)}
+.modal{background:rgba(12,8,6,.8)}
+.dot{border-radius:2px;font-family:var(--serif)}
+.chip{border-radius:1px;background:#fffaee;font-family:var(--font)}
+footer{font-family:var(--serif);font-size:12px}
+@media (max-width:860px){.panel{padding:20px 16px}.map-room{gap:5px}.panel h2{font-size:22px}}
+@media print{.desk .panel::before{display:none}}
+
+/* readability: typewriter only on stamps, no tiny or widely spaced text */
+body{font-size:17px;line-height:1.6}
+.stamp,.desk .panel::before{font-family:"American Typewriter","Courier New",serif}
+.brand h1,.hero h2{letter-spacing:.5px;text-transform:none}
+.panel h3{text-transform:none;letter-spacing:0;font-size:19px}
+.btn,.btn.big{text-transform:none;letter-spacing:0;font-family:var(--font);font-weight:600}
+.tb-btn{font-family:var(--font)}
+.kicker{font-size:13px;letter-spacing:1px}
+.notebook h4{font-size:18px}
+.note,.note.blank{font-size:16px;line-height:1.5;padding:4px 0}
+.object b{font-size:13.5px}
+.object small{font-size:11px;letter-spacing:.3px}
+.bubble b{text-transform:none;letter-spacing:0;font-size:15px}
+footer{font-family:var(--font);font-size:13px}
+
+/* ---------- drawings ---------- */
+.ada-face{width:74px;flex:none;padding:0;border-radius:2px;background:none;filter:none;line-height:0;overflow:hidden}
+.suspect .face{width:150px;flex:none;padding:0;background:none;filter:none;line-height:0}
+.ada-face svg,.face svg{display:block;width:100%;height:auto}
+.object span{filter:none}
+.object span svg{width:54px;height:54px;display:block;margin:0 auto 6px}
+.bubble p{font-size:22px}
+.gotcha .stamp{font-size:clamp(30px,8vw,52px);color:#b3261a;mix-blend-mode:normal;animation:slam .4s ease-out,shake .4s .4s}
+
+/* ---------- opening scene ---------- */
+.scene-open{position:relative;overflow:hidden;color:#f1e6cc;text-align:center;padding:30px 18px 20px;margin-bottom:20px;border:6px solid #3a2a1c;
+  background:radial-gradient(ellipse 70% 90% at 50% -10%,rgba(255,210,130,.42),transparent 70%),#120e0c}
+.hero .scene-open h2{border:none;color:#fff4d8;margin:8px 0 0;text-shadow:0 0 24px rgba(255,200,110,.55),3px 3px 0 #000}
+.scene-open p{margin:4px 0;color:#cdbb95}
+.alarm{display:inline-block;color:#ff6b5c;border:1px solid #ff6b5c;padding:3px 12px;font-weight:700;font-size:13px;letter-spacing:1px;animation:blink 1.4s steps(2,start) infinite}
+.pulse{display:block;width:100%;height:56px;margin:10px 0}
+.pulse path{fill:none;stroke:#ff6b5c;stroke-width:2;stroke-dasharray:100;animation:draw 3.5s linear infinite}
+.vitals{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.vitals div{min-width:130px;border-top:2px solid #6d5636;padding-top:6px}
+.vitals b{display:block;font:700 30px var(--serif);color:#ff8a7a}
+.vitals span{font-size:13px;color:#cdbb95}
+.secret{position:absolute;top:30px;right:-44px;rotate:34deg;background:#9e2b20;color:#fff;padding:3px 44px;font:700 12px "American Typewriter","Courier New",serif;letter-spacing:2px;text-transform:uppercase}
+
+/* ---------- case title card ---------- */
+.casecard{position:fixed;inset:0;z-index:55;pointer-events:none;display:grid;place-items:center;text-align:center;padding:20px;color:#fff4d8;
+  background:radial-gradient(circle at 50% 50%,#3a2a1c,#0d0a08 65%);animation:card 1.7s ease forwards}
+.casecard small{display:block;font:700 16px "American Typewriter","Courier New",serif;color:#ff8a7a;letter-spacing:6px;text-transform:uppercase}
+.casecard b{display:block;font:700 clamp(30px,7vw,60px)/1.15 var(--serif);margin:10px 0;text-shadow:0 0 30px rgba(255,200,110,.6)}
+.casecard span{display:block;border-top:1px solid #8d6f41;padding-top:8px;color:#cdbb95}
+.casecard div{animation:slam .45s ease-out}
+@keyframes card{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes blink{to{opacity:.35}}
+@keyframes draw{from{stroke-dashoffset:100}60%,to{stroke-dashoffset:0}}
+@media (max-width:860px){.suspect .face{width:110px}.secret{display:none}.ada-face{width:58px}}
+@media (prefers-reduced-motion:reduce){.casecard{display:none}.pulse path{stroke-dasharray:none}}
+
+/* ruled notebook: every text line is exactly one ruled row (32px) */
+.notebook{--row:32px;padding:0 14px var(--row) 38px;line-height:var(--row);
+  background:linear-gradient(90deg,transparent 24px,#d1776b 24px 26px,transparent 26px),
+    repeating-linear-gradient(transparent 0 31px,#cfc59a 31px 32px) #fbf3c9}
+.notebook h4{margin:0;line-height:var(--row)}
+.notebook .note{margin:0;padding:0;border:0;line-height:var(--row)}
+.notebook .note b,.notebook .note em{line-height:var(--row);vertical-align:top}
+.notebook .note.pick{padding:0 6px;background:rgba(255,255,255,.6);outline:1px dashed #8d7b4c;outline-offset:-3px}
+
+/* compact search screen: small desk on top, document and questions side by side */
+.scene .brief{padding:9px 14px;margin:8px 0 10px}
+.scene .table{padding:10px;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.scene .object{width:auto;flex:1 1 150px;max-width:250px;display:grid;grid-template-columns:38px 1fr;column-gap:8px;align-content:center;text-align:left;padding:8px 10px;rotate:-.8deg}
+.scene .object:nth-child(even){rotate:.8deg}
+.scene .object:hover,.scene .object.on{rotate:0deg;translate:0 -2px}
+.scene .object span{grid-row:1/span 3;align-self:center}
+.scene .object span svg{width:36px;height:36px;margin:0}
+.scene .object em{justify-self:start;margin-top:2px}
+.workbench{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+.workbench .doc{min-height:220px}
+.workbench .aside{position:sticky;top:10px}
+.workbench .notebook{margin:0;padding-left:34px;padding-right:10px}
+.workbench .note{font-size:15px}
+.workbench .say{margin:8px 0}
+.workbench #btnTorch{width:100%;font-size:14px;padding:8px}
+@media (max-width:640px){.workbench{grid-template-columns:minmax(0,1fr)}.workbench .aside{position:static;order:-1}}
+
+/* suspect screen: clues are large buttons, not thin ruled rows */
+.notebook:has(.pick){background:var(--paper-2);padding:12px 14px 14px;line-height:1.45;box-shadow:none;border:1px solid var(--line)}
+.notebook .note.pick{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:10px 0 0;padding:12px 16px;
+  line-height:1.45;font-size:16.5px;text-align:left;color:var(--ink);background:var(--sheet);outline:none;
+  border:2px solid var(--accent);border-radius:6px;box-shadow:0 4px 0 var(--accent-2);cursor:pointer;transition:translate .1s,background .1s}
+.notebook .note.pick b{line-height:1;vertical-align:middle;background:var(--accent);color:#fff;border-radius:4px;padding:6px 8px;flex:none}
+.notebook .note.pick::after{content:"Present →";margin-left:auto;flex:none;font-weight:700;font-size:14px;color:var(--accent)}
+.notebook .note.pick:hover,.notebook .note.pick:focus-visible{translate:0 -2px;background:#fff2d8}
+.notebook .note.pick:active{translate:0 3px;box-shadow:0 1px 0 var(--accent-2)}
+
+/* deduction screen: one clearly boxed step at a time */
+.step{border:2px solid var(--accent);border-radius:8px;background:var(--sheet);margin:18px 0 14px;overflow:hidden}
+.step-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent);color:#fff;padding:8px 14px;font-weight:700}
+.step-h .dot{background:transparent;border-color:rgba(255,255,255,.6);color:#fff;border-radius:50%}
+.step-h .dot.filled{background:rgba(255,255,255,.3)}
+.step-h .dot[aria-current="true"]{background:#fff;border-color:#fff;color:var(--accent)}
+.todo{padding:12px 18px;background:#fff0c9;border-bottom:1px solid var(--line);font-size:16px}
+.step .part{border:none;padding:18px}
+.step .part-q{font-size:18px;margin-bottom:12px}
+.ratings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ratings .rlabel{grid-column:1/-1;font-size:18px;min-width:0}
+.ratings .rbtn{width:auto;height:auto;min-height:92px;border-radius:10px;border:2px solid var(--accent);background:#fffdf6;padding:10px 4px;box-shadow:0 4px 0 var(--accent-2)}
+.ratings .rbtn b{display:block;font:700 30px/1.1 var(--serif)}
+.ratings .rbtn small{display:block;font:600 13px/1.3 var(--font);margin-top:4px;color:var(--ink)}
+.ratings .rbtn[aria-pressed="true"]{background:var(--accent);color:#fff;transform:translateY(3px);box-shadow:0 0 0 3px #e9b04f}
+.ratings .rbtn[aria-pressed="true"] small{color:#fff}
+.ratings .rbtn:disabled{box-shadow:none}
+.ratings .rbtn:hover:not(:disabled):not([aria-pressed="true"]){transform:translateY(-2px);background:#fff0d8}
+@media (max-width:560px){.ratings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Buse's briefing before the deductions */
+.lesson{display:flex;gap:14px;align-items:flex-start;background:var(--info-bg);border-left:5px solid var(--info);border-radius:4px;padding:14px 16px;margin:14px 0}
+.lesson svg{width:58px;flex:none;border:3px solid #fffaee}
+.lesson ul{margin:6px 0 0;padding-left:20px}
+.lesson li{margin:5px 0}
+@media (max-width:560px){.lesson svg{display:none}}
+.ratings .rlabel small{display:block;font-weight:400;font-size:15px;color:var(--muted);margin-top:4px}
+
+/* ---------- room 2: chain of events and witnesses ---------- */
+.howroom{background:var(--sheet);border:2px dashed var(--accent);padding:12px 16px;margin:10px 0}
+.chain{list-style:none;counter-reset:step;padding:0;margin:12px 0}
+.chain li{counter-increment:step;position:relative;padding-left:46px;margin:0 0 16px;min-height:44px}
+.chain li::before{content:counter(step);position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:14px;top:37px;bottom:-23px;border-left:3px solid var(--accent)}
+.chain button,.events button{width:100%;min-height:46px;text-align:left;padding:10px 14px;background:var(--sheet);border:2px solid var(--ink);border-radius:4px;color:var(--ink)}
+.chain .slot{border:0;line-height:42px;color:var(--muted)}
+.chain .slot{background:rgba(0,0,0,.04)}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;background:#123033;padding:14px;border-radius:4px}
+.events button{box-shadow:0 4px 0 #000;border:0}
+.events button:hover{translate:0 -2px}
+.files .doc{margin:10px 0;min-height:0}
+.witnesses{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;background:#10282b;padding:14px;border-radius:4px;align-items:start}
+.witness{background:var(--sheet);border-radius:4px;padding:10px;text-align:center;border:3px solid transparent}
+.witness.talking{border-color:#e9b04f}
+.witness .face{width:96px;margin:0 auto 6px;line-height:0}
+.witness b{display:block;font-size:14px;margin-bottom:6px}
+.witness .answer{background:var(--info-bg);border-radius:8px;padding:10px;font:16px/1.45 var(--serif);margin:6px 0;text-align:left}
+.witness button{display:block;width:100%;margin:8px 0 0;padding:9px 10px;border:2px solid var(--info);border-radius:6px;background:#fffdf6;color:var(--ink);font-size:14.5px}
+.witness button.asked{opacity:.55}
+/* ---------- room 3: board hearing ---------- */
+.desk.board-room .panel{border-top:8px solid #5b4a87;background:#eee8dc}
+.tower{background:#1d1830;color:#f1e6cc;border-radius:4px;padding:14px;margin:14px 0}
+.tower h4{margin:0 0 10px;font-size:15px}
+.floor{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-top:8px}
+.floor em{align-self:center;font-style:normal;font-weight:700;min-width:62px}
+.block{flex:1 1 120px;border:2px dashed #8d7fb8;border-radius:4px;padding:8px;text-align:center;font-size:13px}
+.block b{display:block;font:700 28px var(--serif)}
+.block.rN{background:#8f2f27;border-style:solid}.block.rP{background:#8a6200;border-style:solid}
+.block.rL{background:#2f6a63;border-style:solid}.block.rF{background:#2f7d4f;border-style:solid}
+.cto{display:flex;gap:12px;align-items:center;text-align:left;background:#1d1830;color:#f1e6cc;border-radius:4px;padding:10px;margin:8px 0 14px}
+.cto>div{width:70px;flex:none;line-height:0}
+.cto p{margin:0}.cto b{display:block;font-size:13px;color:#c9bdf0}
+.block.given{border-color:#5d5480;color:#c9bdf0}
+.block.given small{display:block;font-size:12px;margin-top:6px}
+.notebook b:empty,.notebook em:empty{display:none}
+
+/* room 3: wall chart in the case-file colours (no purple), current box highlighted */
+.scene.room3,.desk.board-room .panel{border-top-color:#8a6a35}
+.desk.board-room .panel{background-color:var(--paper)}
+.tower{background:var(--paper-2);color:var(--ink);border:3px solid #8a6a35;box-shadow:inset 0 0 30px rgba(120,80,30,.15)}
+.floor{padding-top:14px}
+.block{position:relative;background:var(--sheet);border:2px dashed #a8905f;color:var(--ink)}
+.block.rN,.block.rP,.block.rL,.block.rF{color:#fff;border-style:solid;border-color:transparent}
+.block.given{background:transparent;border-color:#bda87c;color:var(--muted)}
+.block.now{border:3px solid var(--ink);transform:scale(1.04);z-index:1}
+.cto{background:#2b2119}.cto b{color:#e9c98a}
+
+/* one neutral colour for every chosen rating, so no colour suggests right or wrong */
+.block.rN,.block.rP,.block.rL,.block.rF{background:#f6d365;color:var(--ink)}
+.block.now{border-color:var(--ink)}
+
+/* soft parchment tones instead of bright yellow and black edges */
+.block.rN,.block.rP,.block.rL,.block.rF{background:#ecdcb2;color:var(--ink);border-color:#bda16a}
+.block.now{border:3px solid #a88748}
+
+/* only the box being rated right now takes the page background colour */
+.tower .block.now{background:var(--paper)}
+button.block{font:inherit;font-size:13px;cursor:pointer;line-height:1.4}
+button.block b{font:700 28px var(--serif);display:block}
+button.block:hover,button.block:focus-visible{border-color:#a88748;border-style:solid}
+.tower .floor .block:only-of-type.now{transform:none}
+
+/* chain numbers: the empty slot line-height must not push the digit down */
+.chain li::before{line-height:1;font-size:15px;font-variant-numeric:lining-nums}
+
+/* number answer: an obvious box to type in */
+.part input[type=number]{display:block;width:220px;max-width:100%;padding:14px 16px;font-size:24px;text-align:center;
+  background:#fff;color:var(--ink);border:3px solid var(--accent);border-radius:8px;box-shadow:inset 0 2px 6px rgba(60,30,5,.15)}
+.part input[type=number]:focus{outline:4px solid #e9b04f;outline-offset:2px}
+.part input[type=number]::placeholder{color:#9a8a6e;font-size:18px}
+.part input[type=number]:disabled{border-color:var(--line);background:var(--paper)}
