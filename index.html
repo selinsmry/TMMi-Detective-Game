@@ -10,33 +10,47 @@
 <body>
 <header class="topbar">
   <div class="brand"><div class="logo">AD</div>
-    <div><h1>The Assessor's Desk</h1><small>TMMi Level 3 &amp; TAMAR · CO1 G05</small></div></div>
-  <div class="progress" aria-label="Progress"><div class="bar"><i id="progBar"></i></div><span id="progText"></span></div>
+    <div><h1 data-l="The Assessor's Desk">The Assessor's Desk</h1><small>TMMi Level 3 &amp; TAMAR · CO1 G05</small></div></div>
+  <div class="progress" aria-label="Progress" data-l-aria="Progress"><div class="bar"><i id="progBar"></i></div><span id="progText"></span></div>
   <div class="hud" id="hud"></div>
-  <button class="tb-btn hidden" id="btnRestart" type="button">↺ Start over</button>
-  <button class="tb-btn" id="btnSound" type="button" aria-label="Sound on or off"></button>
-  <button class="tb-btn" id="btnGuide" type="button">📘 Field Guide</button>
+  <button class="tb-btn hidden" id="btnCase" type="button">🗂️ <span data-l="Casebook">Casebook</span> <em id="cbNew" class="new hidden"></em></button>
+  <button class="tb-btn hidden" id="btnNotes" type="button" aria-expanded="false">📝 <span data-l="Notes">Notes</span></button>
+  <button class="tb-btn hidden" id="btnRestart" type="button" title="Start over" aria-label="Start over" data-l-title="Start over" data-l-aria="Start over">↺</button>
+  <button class="tb-btn" id="btnSound" type="button" aria-label="Sound on or off" data-l-aria="Sound on or off"></button>
+  <button class="tb-btn" id="btnGuide" type="button">📘 <span data-l="Field Guide">Field Guide</span></button>
+  <button class="tb-btn lang" id="btnLang" type="button"></button>
 </header>
 
-<nav id="caseMap" class="case-map" aria-label="Case map"></nav>
+<nav id="caseMap" class="case-map" aria-label="Case map" data-l-aria="Case map"></nav>
+<div id="objective" class="objective hidden" role="status" aria-live="polite"></div>
 
 <main class="wrap">
   <div id="app" aria-live="polite"></div>
   <footer>
-    SENG 440 · TMMi Learning Material · CO1 G05 · Case and company are fictional ·
-    References: TMMi Framework v2.0, TAMAR R1.3 ·
-    <button type="button" id="btnInstr">Instructor view</button>
-    <span id="pinBox" class="pin-box hidden"><input id="pinInput" type="password" placeholder="PIN" aria-label="Instructor PIN"><button class="tb-btn" id="pinGo" type="button">Open</button></span>
+    SENG 440 · <span data-l="TMMi Learning Material · CO1 G05 · Case and company are fictional · References: TMMi Framework v2.0, TAMAR R1.3">TMMi Learning Material · CO1 G05 · Case and company are fictional · References: TMMi Framework v2.0, TAMAR R1.3</span> ·
+    <button type="button" id="btnInstr" data-l="Instructor view">Instructor view</button>
+    <span id="pinBox" class="pin-box hidden"><input id="pinInput" type="password" placeholder="PIN" aria-label="Instructor PIN"><button class="tb-btn" id="pinGo" type="button" data-l="Open">Open</button></span>
   </footer>
 </main>
 
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="panel" id="modalBody"></div></div>
 
+<aside id="notepad" class="notepad hidden" aria-labelledby="npTitle">
+  <div class="np-head"><b id="npTitle">📝 <span data-l="My notes">My notes</span></b><small id="npSaved"></small><button class="np-x" id="npClose" type="button" aria-label="Close notes" data-l-aria="Close notes">×</button></div>
+  <textarea id="npText" spellcheck="true" aria-labelledby="npTitle"></textarea>
+  <div class="np-foot"><button class="tb-btn" id="npStamp" type="button" data-l="+ Add where I am">+ Add where I am</button><button class="tb-btn" id="npClear" type="button" data-l="Clear">Clear</button></div>
+</aside>
+
+<script src="js/i18n.js"></script>
 <script src="js/content.js"></script>
+<script src="js/content.tr.js"></script>
 <script src="js/game.js"></script>
 <script src="js/art.js"></script>
 <script src="js/cases.js"></script>
+<script src="js/cases.tr.js"></script>
+<script src="js/board.js"></script>
 <script src="js/detective.js"></script>
+<script src="js/story.js"></script>
 <script src="js/plain.js"></script>
 <script src="js/engine.js"></script>
 </body>

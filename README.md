@@ -20,7 +20,8 @@ SENG 440 TMMi Learning Material Project · Co-group CO1 · Team G05 · Scope uni
 | `js/game.js` | Game layer: XP, ranks, stars, badges, sound, confetti |
 | `js/plain.js` | Writes abbreviations (TO, G1, P1.1…) out in full on screen |
 | `js/art.js` | Drawn portraits, document icons, case title card |
-| `js/cases.js` | Clues, suspects and the Flu Monday timeline |
+| `js/cases.js` | Clues, suspects, Room 3 hearings, rulebook cards, room chats and the Flu Monday timeline |
+| `js/story.js` | Casebook, chat interludes, timeline reveal and the training desk tutorial |
 | `js/detective.js` | Investigation screens |
 | `js/engine.js` | Game engine: screens, scoring, feedback, saving progress, export, instructor view |
 | `assessors-desk-single-file.html` | Everything bundled into one file |
@@ -28,11 +29,17 @@ SENG 440 TMMi Learning Material Project · Co-group CO1 · Team G05 · Scope uni
 ## Game features
 
 - Detective cases: Room 1 searches desks, Room 2 rebuilds the outage timeline and questions witnesses, Room 3 is a board hearing. Suspects are confronted with evidence, and deductions come one at a time. Clues and suspects are in `js/cases.js`.
+- Room 3 hearings (T6–T9): a witness gives testimony; the learner picks the false line and presents a TAMAR/TMMi rule card or a clue found in Rooms 1–2. Every false line can be broken by a rule, so a skipped clue never blocks the game.
+- Training desk: a one-minute playable tutorial (find a clue, break a story, meet the tools) between the entrance check and Room 1. It can be skipped.
+- Objective bar under the case map: always says what to do next.
+- Casebook (top bar): clues, broken stories, your ratings, the rulebook, and the Flu Monday timeline, which unlocks piece by piece as the matching clues are found.
+- Credibility meter (⚖️): Buse's trust. Wrong confrontations or objections and low-star tasks lower it; correct ones raise it. Like XP, it never changes task points or test scores.
+- Chat interludes when each room opens (Buse, the CTO and leaked team chats).
 - XP, five ranks, 1–3 stars per task, streaks and seven badges.
 - Three hints for the whole case (30 XP each).
 - Rating stamps, drag-or-tap matching cards, one test question at a time, case map, sound (mute button at the top).
 - Test answer options are shuffled for each learner, in the same order in the pre- and post-test. Saved answers still use the original option index.
-- XP is separate from task points and the pre-/post-test, so learning results are unchanged.
+- XP and credibility are separate from task points and the pre-/post-test, so learning results are unchanged. The pre-/post-test is framed in the story as Buse's entrance and exit check.
 - Ranks, badge names, hints and Buse's lines are in the `game` section of `js/content.js`.
 
 ## Rebuild the single-file version

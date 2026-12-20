@@ -7,7 +7,18 @@
   const SOUND_KEY = "assessorsDesk_sound";
   const calm = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const fresh = () => ({ xp: 0, streak: 0, bestStreak: 0, hintsLeft: G.hints, hinted: {}, awards: {}, badges: [], sharp: 0 });
+  const fresh = () => ({ xp: 0, streak: 0, bestStreak: 0, hintsLeft: G.hints, hinted: {}, awards: {}, badges: [], sharp: 0, cred: CRED_START });
+
+  /* Credibility: Buse's trust in the learner's judgement (0–100). Game layer only: it never changes task points or test scores. */
+  const CRED_START = 70, CRED_BY_STARS = [-6, -3, 3, 6];
+  function credit(S, delta) {
+    const g = S.game; if (g.cred == null) g.cred = CRED_START;
+    g.cred = Math.max(0, Math.min(100, g.cred + delta));
+    return delta;
+  }
+  function credWord(c) {
+    return c >= 85 ? "The board trusts your word." : c >= 60 ? "Buse trusts your judgement." : c >= 40 ? "Buse is double-checking your work." : "The client is questioning our findings.";
+  }
 
   const ratio = r => r && r.max ? r.score / r.max : 0;
   const stars = r => !r ? 0 : ratio(r) >= 0.999 ? 3 : ratio(r) >= 0.7 ? 2 : ratio(r) > 0 ? 1 : 0;
@@ -29,8 +40,9 @@
     if (q >= 0.999) add("Perfect file", 25);
     const inv = (S.inv || {})[task.id], kase = window.CASES[task.id];
     add("Clues found", window.Detective.clueXP(S, task.id));
-    if (inv && kase && inv.found.length === kase.clues.length && !inv.torched.length) g.sharp = (g.sharp || 0) + 1;
+    if (inv && kase && kase.clues && kase.clues.length && inv.found.length === kase.clues.length && !inv.torched.length) g.sharp = (g.sharp || 0) + 1;
     if (kase && kase.confront && inv && inv.found.length) add("Broke the suspect's story", Math.max(10, 40 - inv.tries * 15));
+    if (kase && kase.type === "hearing" && inv && inv.objection) add("Objection sustained", Math.max(10, 40 - inv.tries * 15));
     g.streak = q >= 0.7 ? g.streak + 1 : 0;
     g.bestStreak = Math.max(g.bestStreak, g.streak);
     if (g.streak > 1) add(`Streak ×${g.streak}`, (g.streak - 1) * 10);
@@ -39,7 +51,8 @@
     const before = rank(g.xp).title;
     g.xp += total;
     const after = rank(g.xp).title;
-    const a = { lines, total, stars: stars(res), promoted: before !== after ? after : null, badges: newBadges(S, task) };
+    const a = { lines, total, stars: stars(res), promoted: before !== after ? after : null, badges: newBadges(S, task),
+      cred: credit(S, CRED_BY_STARS[stars(res)]) };
     g.awards[task.id] = a;
     return a;
   }
@@ -104,5 +117,5 @@
     setTimeout(() => box.remove(), 3600);
   }
 
-  window.Game = { fresh, stars, rank, award, sound, toggleSound, soundOn: () => on, confetti };
+  window.Game = { fresh, stars, rank, award, sound, toggleSound, soundOn: () => on, confetti, credit, credWord, CRED_START };
 })();

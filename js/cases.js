@@ -71,14 +71,86 @@ window.CASES = {
     ],
     confront: { who: "Ece, Head of QA", face: "qa",
       claim: "Whatever a review finds, we fix before the story is called Done.",
-      answer: ["cq", "open"], win: "That one slipped through. Apparently not only that one." } }
+      answer: ["cq", "open"], win: "That one slipped through. Apparently not only that one." } },
+
+  /* ---------- Room 3: the board hearing ----------
+     A witness gives testimony. The learner picks the false line and presents the rule (RULES) or a clue
+     found in Rooms 1–2 ("c:T2.waived") that contradicts it. `contra` lists every accepted piece of evidence.
+     Every false line can be broken by a rule, so the hearing can always be won even if a clue was skipped. */
+  T6: { title: "The Shortcut", type: "hearing", place: "Boardroom",
+    goal: "The CTO wants his certificate fast. Find the line in his plan that breaks the TAMAR rules.",
+    witness: { who: "Cem Çelik, CTO", face: "cto" },
+    testimony: [
+      { text: "The hospital group wants a TMMi Level 3 certificate before the February tender.", press: "It is in the tender rules. No certificate, no contract." },
+      { text: "So let's keep it light: one of your assessors, a quick informal check, and we get our level.", contra: ["r-formal"] },
+      { text: "Selin Kaya will line up interviews with anyone you need.", press: "Testers, squad leads, product people. Just tell her who." },
+      { text: "Our Level 2 certificate is from 2025, so you can skip those areas.", contra: ["r-levels"] }
+    ],
+    win: "A formal assessment, then. Two accredited assessors. Fine. Plan it properly." },
+  T7: { title: "The Title Defence", type: "hearing", place: "Interview room",
+    goal: "The Head of QA wants her word written into the report. Find the claim your records do not support.",
+    witness: { who: "Ece, Head of QA", face: "qa" },
+    testimony: [
+      { text: "I have led QA at Pinecrest for six years.", press: "Since before the guild even existed." },
+      { text: "All our testers are trained. You saw my slide.", contra: ["c:T2.waived", "c:T2.exams", "r-corrob"] },
+      { text: "Every squad follows the lifecycle. I would know.", contra: ["c:T3.late", "c:T3.check", "r-corrob"] },
+      { text: "Write it down as I said it. I am the Head of QA.", contra: ["r-corrob"] }
+    ],
+    win: "...So my slide is not enough. Fine. Check it against the records." },
+  T8: { title: "The Average", type: "hearing", place: "Boardroom",
+    goal: "The CTO has done his own maths on the wall chart. Find the step that breaks the rating rules.",
+    witness: { who: "Cem Çelik, CTO", face: "cto" },
+    testimony: [
+      { text: "Look at the wall chart: most of our Level 3 goals are L or F.", press: "Green, green, green. That is what the board will see." },
+      { text: "Average it out and we are Largely Achieved. That is Level 3.", contra: ["r-weak"] },
+      { text: "The few P ratings can go into the report as exceptions.", contra: ["r-except"] },
+      { text: "Nobody reads the small print on a certificate anyway.", press: "The hospital group only checks the number on it." }
+    ],
+    win: "The weakest link... So one P holds back the whole level." },
+  T9: { title: "The Big Spend", type: "hearing", place: "Boardroom",
+    goal: "The CTO has a spending plan. Find the item that will not help Pinecrest reach Level 3.",
+    witness: { who: "Cem Çelik, CTO", face: "cto" },
+    testimony: [
+      { text: "I can give you 12 improvement points. Not one more.", press: "The tender is in February. Spend it where it counts." },
+      { text: "First, 8 points for an independent test department. Level 3 demands one.", contra: ["r-org", "c:T1.signed", "c:T1.model"] },
+      { text: "Then we start a Level 4 measurement dashboard, to get ahead.", contra: ["r-staged"] },
+      { text: "Whatever is left goes to that AI test tool.", press: "Every vendor says it fixes testing." }
+    ],
+    win: "No department, no dashboard. Then show me where the money should go." }
 };
 
-/* Shown on the results screen: the solved mystery. */
+/* Rulebook cards the learner can present in the Room 3 hearing. */
+window.RULES = [
+  { id: "r-formal", title: "Formal vs informal", text: "Only a formal assessment results in a maturity rating.", ref: "TAMAR p.6" },
+  { id: "r-levels", title: "Levels build on levels", text: "Level 3 also needs every Level 2 goal. Earlier process areas must still be satisfied.", ref: "TAMAR p.8" },
+  { id: "r-corrob", title: "Corroborated evidence", text: "Interviews must be backed by documents, and evidence must agree with other sources.", ref: "TAMAR p.8, p.13" },
+  { id: "r-anon", title: "Confidential sources", text: "Data is confidential and never attributable to one person.", ref: "TAMAR p.12–13" },
+  { id: "r-weak", title: "Weakest link", text: "Process area = lowest goal. Maturity level = lowest process area.", ref: "TAMAR p.15" },
+  { id: "r-except", title: "Exceptions", text: "\"With exceptions\" is only for a process area rated Not Applicable.", ref: "TAMAR p.27" },
+  { id: "r-org", title: "Forms of test organization", text: "An independent test department is one option. A competence center or a guild also complies.", ref: "TMMi p.73" },
+  { id: "r-staged", title: "No skipping levels", text: "TMMi is staged. Working on a higher level before the current one is counter-productive.", ref: "TMMi p.16" }
+];
+
+/* Messages shown when a room opens. Leaked chats are fictional, like the rest of the case. */
+window.CHATS = {
+  1: [{ who: "Dr. Buse Morgan", face: "ada", text: "Morning. Pinecrest gave us desk access until 6 pm. Start with Engineering and QA." },
+      { who: "Mert Aydın · #eng-leads", face: "mert", leak: true, text: "Assessors are in today. Just tell them the test centre is informal, nothing official." },
+      { who: "Dr. Buse Morgan", face: "ada", text: "Rule one: a nice title is not evidence. Find it written down, or hear it from more than one person." }],
+  2: [{ who: "Dr. Buse Morgan", face: "ada", text: "Good work upstairs. Now the room where Flu Monday happened." },
+      { who: "Yiğit Yıldız · #carequeue-dev", face: "ozan", leak: true, text: "anyone remember why the R7 load test was only 50 users?" },
+      { who: "Ege · #carequeue-dev", face: "ege", leak: true, text: "because nobody ever said what \"peak\" means 🙃" },
+      { who: "Dr. Buse Morgan", face: "ada", text: "Rebuild what happened before someone tidies up the story." }],
+  3: [{ who: "Cem Çelik, CTO", face: "cto", text: "Dr. Morgan, the board meets in an hour. I want a date for our Level 3 certificate." },
+      { who: "Dr. Buse Morgan", face: "ada", text: "He will push. Check every claim against TAMAR, or against what you found in Rooms 1 and 2." },
+      { who: "Dr. Buse Morgan", face: "ada", text: "Your 🗂️ Casebook holds every clue you found. In there, you present them as evidence." }]
+};
+
+/* The solved mystery. The third value is the clue ("case.clue") that reveals the entry in the Casebook;
+   null means it is known from the start. The results screen shows every entry. */
 window.TIMELINE = [
-  ["2 May", "Peak-booking performance is rated \"Low\" in a draft register nobody reviews."],
-  ["Release 7", "The plan tests 50 virtual users and sets no performance exit criteria."],
-  ["2 Sep", "A tester writes on CQ-412: \"What load? What response time?\""],
-  ["9 Sep", "CQ-412 is moved to Done. The question is still open."],
-  ["13 Oct", "3,200 users arrive. 22% of bookings fail for 47 minutes."]
+  ["2 May", "Peak-booking performance is rated \"Low\" in a draft register nobody reviews.", "T4.low"],
+  ["Release 7", "The plan tests 50 virtual users and sets no performance exit criteria.", "T4.smoke"],
+  ["2 Sep", "A tester writes on CQ-412: \"What load? What response time?\"", "T5.cq"],
+  ["9 Sep", "CQ-412 is moved to Done. The question is still open.", "T5.cq"],
+  ["13 Oct", "3,200 users arrive. 22% of bookings fail for 47 minutes.", null]
 ];

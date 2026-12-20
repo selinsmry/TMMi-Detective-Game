@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinboard Style Demo</title>
+<!-- Style demo for The Assessor's Desk: pinned evidence papers and red-string "graph" selections.
+     Standalone: it reads the real case text from ../js/content.js and ../js/cases.js. Not part of the game build. -->
+<style>
+:root{
+  --cork:#b6875a; --cork-2:#9c6e43; --frame:#4a2f1c; --ink:#2a211a; --muted:#6b5a45;
+  --paper:#fbf6e8; --paper-2:#f3ead2; --kraft:#cfa871; --yarn:#b3261e; --yarn-ok:#2f7d4f; --yarn-bad:#8a8178;
+  --brass:#e9b04f; --night:#15110f;
+  --serif:Charter,"Sitka Text",Cambria,Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --type:"Courier New",Courier,monospace;
+  --hand:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--ink);font-family:var(--sans)}
+body{background:radial-gradient(ellipse 900px 500px at 50% -80px,rgba(255,205,120,.25),transparent 70%),linear-gradient(#2b1f17,#15110f 70%);min-height:100vh}
+header{max-width:1200px;margin:0 auto;padding:22px 16px 8px;color:#f1e6cc}
+header h1{font:700 26px var(--serif);letter-spacing:1px;margin:0 0 4px;text-transform:uppercase}
+header p{margin:0;opacity:.8;font-size:15px;max-width:760px}
+.tabs{max-width:1200px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:600 14px var(--serif);letter-spacing:.5px;background:transparent;color:#f1e6cc;border:1px solid rgba(232,207,160,.4);padding:9px 16px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brass);color:#2a1c08;border-color:var(--brass)}
+main{max-width:1200px;margin:0 auto;padding:14px 16px 50px}
+.hint{color:#f4dc9c;font:15px var(--serif);margin:6px 2px 12px}
+.hint b{color:#fff}
+
+/* ---------- the cork board ---------- */
+.board{position:relative;padding:44px 34px 40px;border:14px solid var(--frame);border-radius:6px;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.45),0 0 0 2px #2b1a0e,0 24px 50px rgba(0,0,0,.6);
+  background:
+    radial-gradient(circle at 30% 40%,rgba(60,30,10,.18) 1px,transparent 1.6px) 0 0/7px 7px,
+    radial-gradient(circle,rgba(255,235,200,.12) 1px,transparent 1.6px) 3px 4px/9px 9px,
+    radial-gradient(ellipse at 20% 10%,rgba(255,220,170,.25),transparent 55%),
+    linear-gradient(135deg,var(--cork),var(--cork-2))}
+.board::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.yarn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
+.yarn path{fill:none;stroke-linecap:round;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.45))}
+.yarn path.red{stroke:var(--yarn);stroke-width:3}
+.yarn path.thin{stroke:#7a2a1f;stroke-width:1.6;opacity:.75}
+.yarn path.ok{stroke:var(--yarn-ok);stroke-width:3.2}
+.yarn path.bad{stroke:var(--yarn-bad);stroke-width:2.4;stroke-dasharray:7 6}
+.yarn path.draw{animation:draw .7s ease-out both}
+.yarn path.snap{animation:snap .6s ease-in forwards}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes snap{to{opacity:0;transform:translateY(60px)}}
+.yarn .tag{font:700 13px var(--sans);paint-order:stroke;stroke:#fff;stroke-width:4px}
+
+/* ---------- pinned things ---------- */
+.pinned{position:relative;transform:rotate(var(--r,0deg));transition:transform .25s,box-shadow .25s;z-index:2}
+.pinned:hover{z-index:5;filter:brightness(1.04)}
+.pin{position:absolute;top:-10px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;z-index:6;
+  background:radial-gradient(circle at 34% 30%,#fff9 0 3px,transparent 4px),radial-gradient(circle at 40% 35%,var(--pin,#d33a2c) 0 45%,#4a0d08 100%);
+  box-shadow:3px 5px 5px rgba(0,0,0,.45)}
+.pin::after{content:"";position:absolute;left:50%;top:15px;width:2px;height:6px;background:#9a9a9a;margin-left:-1px;opacity:.6}
+
+/* paper types */
+.paper{background:var(--paper);padding:20px 18px 16px;box-shadow:0 2px 0 rgba(0,0,0,.05),3px 10px 18px rgba(30,15,5,.45);cursor:pointer;font-size:14px}
+.paper .kind{font:700 11px var(--type);letter-spacing:1.5px;text-transform:uppercase;color:#9e2b20;display:flex;justify-content:space-between}
+.paper h3{font:700 17px/1.25 var(--serif);margin:6px 0 8px}
+.paper .peek{color:var(--muted);font-size:13px;line-height:1.45;max-height:4.4em;overflow:hidden;-webkit-mask:linear-gradient(#000 50%,transparent)}
+.paper .open-me{display:inline-block;margin-top:8px;font:700 12px var(--type);color:var(--ink);border-bottom:2px solid var(--brass)}
+.paper.memo{background:linear-gradient(var(--paper),var(--paper)) padding-box;border-top:6px solid #2c4a5e}
+.paper.email{background:repeating-linear-gradient(-45deg,#fbf6e8 0 10px,#f5eedb 10px 20px)}
+.paper.email::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(158,43,32,.25);pointer-events:none}
+.paper.note{background:repeating-linear-gradient(#fdf8e4 0 23px,#bcd3e6 23px 24px);border-left:3px double #e0665a}
+.paper.read{outline:3px solid rgba(233,176,79,.0)}
+.paper .found{position:absolute;right:10px;bottom:8px;font:700 12px var(--type);color:#2f7d4f}
+.polaroid{background:#fff;padding:10px 10px 12px;width:200px;box-shadow:3px 10px 18px rgba(30,15,5,.5);cursor:pointer;text-align:center}
+.polaroid svg{display:block;width:100%;height:auto;background:#d9c9a3}
+.polaroid figcaption{font:15px var(--hand);margin-top:8px;line-height:1.25}
+.polaroid .claim{display:block;font:italic 13px var(--serif);color:var(--muted);margin-top:6px}
+.polaroid.target{outline:4px solid var(--brass);outline-offset:3px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{outline-color:transparent}}
+.polaroid.shake{animation:shake .4s}
+@keyframes shake{20%,60%{translate:-9px 0}40%,80%{translate:9px 0}}
+.sticky{width:170px;min-height:120px;padding:18px 14px 12px;background:#ffe877;font:14px/1.35 var(--hand);color:#2a2410;cursor:pointer;
+  box-shadow:2px 8px 14px rgba(30,15,5,.4);border:none;text-align:left}
+.sticky:nth-child(3n+2){background:#ffd1dc}.sticky:nth-child(3n){background:#c8f0c0}
+.sticky small{display:block;font:700 11px var(--type);opacity:.6;margin-bottom:4px}
+.sticky.sel{outline:4px solid var(--yarn);outline-offset:3px}
+.sticky.blank{background:rgba(255,255,255,.25);color:rgba(42,33,26,.6);border:2px dashed rgba(255,255,255,.55);box-shadow:none;cursor:default}
+.mission{background:var(--kraft);padding:18px 16px 14px;width:240px;box-shadow:3px 10px 18px rgba(30,15,5,.45);font:14px/1.4 var(--serif)}
+.mission b{font:700 11px var(--type);letter-spacing:1.5px;display:block;color:#5a2a10;margin-bottom:4px}
+.stamp{position:absolute;z-index:7;top:38%;left:50%;translate:-50% -50%;rotate:-12deg;border:5px double #b3261e;color:#b3261e;
+  font:700 17px var(--serif);letter-spacing:2px;padding:4px 10px;text-transform:uppercase;background:rgba(255,255,255,.88);animation:slam .45s ease-out;white-space:nowrap}
+@keyframes slam{from{scale:2.4;opacity:0}to{scale:1;opacity:1}}
+
+/* layout of board A */
+.layout-a{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 220px;gap:46px 34px;align-items:start}
+.layout-a .docs{display:contents}
+.layout-a .suspect-slot{grid-column:4;grid-row:1 / span 2;display:flex;flex-direction:column;gap:30px;align-items:center}
+.notes{grid-column:1 / span 3;display:flex;gap:30px;flex-wrap:wrap;justify-content:center;padding-top:6px}
+
+/* layout of board B */
+.layout-b{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:22px 0;align-items:start}
+.col{display:flex;flex-direction:column;gap:26px}
+.card-f,.card-t{background:var(--paper);padding:16px 14px 12px;font-size:14px;line-height:1.4;cursor:pointer;border:none;text-align:left;
+  box-shadow:3px 8px 14px rgba(30,15,5,.4);width:100%;color:var(--ink);font-family:var(--sans)}
+.card-t{background:#fff;border-top:6px solid var(--tc,#2c4a5e);font:600 14px/1.35 var(--serif)}
+.card-t small{display:block;font:700 11px var(--type);color:var(--tc,#2c4a5e);letter-spacing:1px;margin-bottom:3px}
+.card-f.sel{outline:4px solid var(--yarn);outline-offset:3px}
+/* in the matching board the pins sit on the inner edges, so strings run between the cards, not over the text */
+.card-f .pin{top:50%;left:auto;right:-10px;margin:-10px 0 0}
+.card-t .pin{top:50%;left:-10px;margin:-10px 0 0}
+.card-f{padding-right:22px}.card-t{padding-left:20px}
+.card-f .mark,.card-t .mark{float:right;font-weight:700}
+.board-actions{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap;position:relative;z-index:6}
+.btn{font:700 15px var(--serif);letter-spacing:.5px;text-transform:uppercase;padding:12px 22px;border:2px solid #741c14;background:#9e2b20;color:#fff;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost{background:var(--paper);color:var(--ink);border:2px dashed var(--muted);box-shadow:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.score{font:700 16px var(--serif);color:#fff;background:rgba(0,0,0,.45);padding:8px 14px;align-self:center}
+
+/* reader overlay: a plain, calm reading view */
+.reader{position:fixed;inset:0;background:rgba(10,7,5,.6);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:48px 16px;overflow:auto}
+.reader.hidden{display:none}
+.sheet{position:relative;background:#fffdf8;max-width:600px;width:100%;padding:28px 32px 24px;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:lift .25s ease-out;font-size:16px;line-height:1.65}
+@keyframes lift{from{translate:0 16px;opacity:0}}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sheet .kind{font:13px var(--sans);color:var(--muted)}
+.sheet h2{font:700 21px/1.3 var(--serif);margin:2px 0 0}
+.sheet .x{background:none;border:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 6px;border-radius:6px}
+.sheet .x:hover{background:#f1ebdd;color:var(--ink)}
+.sheet .qs{list-style:none;margin:16px 0 0;padding:0;font-size:14.5px;color:var(--muted)}
+.sheet .qs li{padding:2px 0}
+.sheet .qs li.done{color:#2f7d4f}
+.sheet .say{min-height:1.4em;margin:6px 0 0;font-size:14px;color:var(--muted)}
+.sheet .say.good{color:#2f7d4f;font-weight:600}
+.sheet hr{border:none;border-top:1px solid #ece4d2;margin:14px 0 6px}
+.sheet .doc p,.sheet .doc ul{margin:10px 0}
+.sheet .doc ul{padding-left:20px}
+.sheet .line{cursor:pointer;border-radius:4px;padding:2px 6px;margin-left:-6px;margin-right:-6px;transition:background .15s}
+.sheet .line:hover{background:#f6efdc}
+.sheet .line.hit{background:#fff1a8}
+.sheet .done-btn{display:block;margin:18px 0 0 auto;font:600 15px var(--sans);background:var(--ink);color:#fff;border:none;border-radius:6px;padding:10px 20px;cursor:pointer}
+.sheet .done-btn:hover{background:#000}
+.ev-table{border-collapse:collapse;width:100%;font-size:13px}.ev-table td,.ev-table th{border:1px solid #d8c9a5;padding:4px 6px;text-align:left}
+
+@media (max-width:860px){
+  .layout-a{grid-template-columns:minmax(0,1fr)}
+  .layout-a .suspect-slot{grid-column:auto;grid-row:auto}
+  .notes{grid-column:auto}
+  .layout-b{grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr)}
+  .board{padding:36px 14px 28px;border-width:10px}
+  .card-f,.card-t{font-size:12.5px;padding:14px 10px 10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pinboard style demo</h1>
+  <p>Two ideas for the new look: evidence papers pinned to a cork board, and your selections drawn as red string between them, like a detective's evidence graph. This page only demonstrates the style. The game itself is unchanged.</p>
+</header>
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="a">1 · Search and confront (T1)</button>
+  <button role="tab" aria-selected="false" data-tab="b">2 · String the evidence (T3 matching)</button>
+</div>
+<main>
+  <section id="tab-a">
+    <p class="hint" id="hintA"></p>
+    <div class="board" id="boardA"><svg class="yarn" id="yarnA"></svg>
+      <div class="layout-a">
+        <div class="docs" id="docs"></div>
+        <div class="suspect-slot">
+          <div class="pinned mission" style="--r:2deg"><span class="pin" style="--pin:#2c4a5e"></span><b>Mission · Case 1</b><span id="goal"></span></div>
+          <figure class="pinned polaroid" id="suspect" style="--r:-3deg"><span class="pin" style="--pin:#e9b04f"></span><div id="mugshot"></div>
+            <figcaption>Mert Aydın<br><small>Head of Engineering</small><span class="claim" id="claim"></span></figcaption></figure>
+        </div>
+        <div class="notes" id="notes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-b" hidden>
+    <p class="hint">Click a <b>finding</b> on the left, then the <b>practice</b> it belongs to. A string ties them together. Click a finding again to re-tie it. When every finding is tied, check the board.</p>
+    <div class="board" id="boardB"><svg class="yarn" id="yarnB"></svg>
+      <div class="layout-b"><div class="col" id="findings"></div><div></div><div class="col" id="targets"></div></div>
+      <div class="board-actions"><button class="btn ghost" id="resetB" type="button">Clear strings</button><button class="btn" id="checkB" type="button" disabled>Check the board</button><span class="score" id="scoreB" hidden></span></div>
+    </div>
+  </section>
+</main>
+
+<div class="reader hidden" id="reader" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script src="../js/content.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/cases.js"></script>
+<script>
+(function () {
+  "use strict";
+  const C = window.CONTENT, K = window.CASES.T1, $ = s => document.querySelector(s);
+  const ev = id => C.evidence.find(e => e.id === id);
+
+  /* ---------- red string engine ---------- */
+  /* Draws sagging yarn between the pins of two elements. Endpoints are measured live, so it works in any layout. */
+  function yarn(svg, links) {
+    const box = svg.getBoundingClientRect();
+    const pinOf = el => { const p = el.querySelector(".pin") || el, r = p.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; };
+    svg.innerHTML = links.map(l => {
+      const [x1, y1] = pinOf(l.from), [x2, y2] = pinOf(l.to);
+      const d = Math.hypot(x2 - x1, y2 - y1), sag = Math.min(90, d * 0.18);
+      const path = `M${x1},${y1} Q${(x1 + x2) / 2},${(y1 + y2) / 2 + sag} ${x2},${y2}`;
+      const len = Math.round(d * 1.15);
+      const tag = l.label ? `<text class="tag" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 + sag / 2 - 6}" text-anchor="middle" fill="${l.cls === "ok" ? "#2f7d4f" : "#8a3a30"}">${l.label}</text>` : "";
+      return `<path class="${l.cls} ${l.fresh ? "draw" : ""} ${l.snap ? "snap" : ""}" d="${path}" style="--len:${len};stroke-dasharray:${l.cls === "bad" ? "7 6" : l.fresh ? len : "none"}"/>${tag}`;
+    }).join("");
+    links.forEach(l => { l.fresh = false; });
+  }
+
+  /* ---------- board A: search and confront ---------- */
+  const found = [], links = [];
+  let selected = null, won = false, opened = new Set();
+  const kinds = { Document: "memo", Email: "email", "Interview note": "note" };
+  const rot = ["-2.5deg", "1.8deg", "-1deg"], pins = ["#d33a2c", "#2c6e9e", "#2f7d4f"];
+  $("#goal").textContent = K.goal;
+  $("#claim").textContent = `"${K.confront.claim}"`;
+  $("#mugshot").innerHTML = window.Art.portrait("mert");
+  function text(html) { const d = document.createElement("div"); d.innerHTML = html.replace(/<br\s*\/?>/g, " · "); return d.textContent.replace(/\s+/g, " ").trim(); }
+  function drawDocs() {
+    $("#docs").innerHTML = ["E1", "E2", "E3"].map((id, i) => {
+      const e = ev(id), mine = K.clues.filter(k => k.ev === id), got = mine.filter(k => found.includes(k.id)).length;
+      return `<article class="pinned paper ${kinds[e.type] || "memo"}" data-doc="${id}" style="--r:${rot[i]}" tabindex="0" role="button" aria-label="Read ${e.title}">
+        <span class="pin" style="--pin:${pins[i]}"></span><div class="kind"><span>${e.type}</span><span>${id}</span></div>
+        <h3>${e.title}</h3><div class="peek">${text(e.body).slice(0, 170)}…</div><span class="open-me">${opened.has(id) ? "Read again" : "Read the document"} →</span>
+        ${mine.length ? `<span class="found">${got}/${mine.length} found</span>` : ""}</article>`;
+    }).join("");
+    document.querySelectorAll("[data-doc]").forEach(a => {
+      a.addEventListener("click", () => openDoc(a.dataset.doc));
+      a.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDoc(a.dataset.doc); } });
+    });
+  }
+  function drawNotes() {
+    $("#notes").innerHTML = K.clues.map(k => found.includes(k.id)
+      ? `<button type="button" class="pinned sticky ${selected === k.id ? "sel" : ""}" data-note="${k.id}" style="--r:${(k.id.length % 3 - 1) * 3}deg"><span class="pin" style="--pin:#5b4a87"></span><small>${k.ev} · clue</small>${k.note}</button>`
+      : `<div class="pinned sticky blank" data-blank="${k.id}"><small>${k.ev}</small>❓ ${k.ask}</div>`).join("");
+    document.querySelectorAll("[data-note]").forEach(b => b.addEventListener("click", () => {
+      if (won) return; selected = selected === b.dataset.note ? null : b.dataset.note; redrawA();
+    }));
+  }
+  function hintA() {
+    $("#hintA").innerHTML = won ? "<b>Contradiction!</b> The red string shows your reasoning: document → clue → the claim it breaks."
+      : found.length < K.clues.length ? `Click a pinned document to read it, then click the line that answers a question. Each clue is pinned as a sticky note, tied to its source. <b>${K.clues.length - found.length}</b> to find.`
+      : selected ? "Now click <b>Mert's photo</b> to tie this clue to his claim." : "All clues found. Pick the sticky note that <b>breaks Mert's claim</b>, then click his photo.";
+    $("#suspect").classList.toggle("target", !!selected && !won);
+  }
+  function redrawA() {
+    drawDocs(); drawNotes(); hintA();
+    const el = s => document.querySelector(s);
+    links.forEach(l => { l.from = el(l.fromSel); l.to = el(l.toSel); });
+    yarn($("#yarnA"), links.filter(l => l.from && l.to));
+  }
+  function openDoc(id) {
+    const e = ev(id), box = document.createElement("div"); box.innerHTML = e.body;
+    const lines = [...box.querySelectorAll("li, p, tr")]; lines.forEach((n, i) => { n.classList.add("line"); n.dataset.line = i; n.tabIndex = 0; });
+    const mine = K.clues.filter(k => k.ev === id);
+    mine.forEach(k => { const n = lines.find(n => n.textContent.includes(k.find)); if (n && found.includes(k.id)) n.classList.add("hit"); });
+    opened.add(id);
+    const qs = () => mine.length ? mine.map(k => `<li class="${found.includes(k.id) ? "done" : ""}">${found.includes(k.id) ? "✓" : "○"} ${k.ask}</li>`).join("")
+      : `<li>Nothing to find on this paper.</li>`;
+    $("#sheet").innerHTML = `<div class="top"><div><div class="kind">${e.type} · ${id}</div><h2>${e.title}</h2></div>
+        <button class="x" id="xReader" type="button" aria-label="Close">✕</button></div>
+      <ul class="qs" id="qs">${qs()}</ul><p class="say" id="say">${mine.length ? "Click the line that answers a question." : ""}</p>
+      <hr><div class="doc">${box.innerHTML}</div>
+      <button class="done-btn" id="closeReader" type="button">Done</button>`;
+    $("#reader").classList.remove("hidden");
+    $("#sheet").querySelectorAll(".line").forEach(n => {
+      const hit = () => {
+        const k = mine.find(k => n.textContent.includes(k.find));
+        if (k && !found.includes(k.id)) {
+          found.push(k.id); n.classList.add("hit"); $("#qs").innerHTML = qs();
+          $("#say").textContent = `✓ Pinned to the board: ${k.note}`; $("#say").className = "say good";
+          links.push({ fromSel: `[data-doc="${id}"]`, toSel: `[data-note="${k.id}"]`, cls: "thin", fresh: true });
+        } else { $("#say").textContent = k ? "Already on the board." : "That line does not answer a question."; $("#say").className = "say"; }
+      };
+      n.addEventListener("click", hit);
+      n.addEventListener("keydown", ev2 => { if (ev2.key === "Enter") hit(); });
+    });
+    $("#closeReader").addEventListener("click", closeReader); $("#xReader").addEventListener("click", closeReader);
+    $("#closeReader").focus();
+  }
+  function closeReader() { $("#reader").classList.add("hidden"); redrawA(); }
+  $("#reader").addEventListener("click", e => { if (e.target.id === "reader") closeReader(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#reader").classList.contains("hidden")) closeReader(); });
+  $("#suspect").addEventListener("click", () => {
+    if (!selected || won) return;
+    const link = { fromSel: `[data-note="${selected}"]`, toSel: "#suspect", cls: "red", fresh: true };
+    if (K.confront.answer.includes(selected)) {
+      won = true; links.push(link); selected = null; redrawA();
+      $("#suspect").insertAdjacentHTML("beforeend", `<div class="stamp">Contradiction!</div>`);
+      $("#claim").textContent = `"${K.confront.win}"`;
+    } else {
+      links.push(Object.assign(link, { snap: true })); redrawA();
+      $("#suspect").classList.add("shake"); setTimeout(() => $("#suspect").classList.remove("shake"), 450);
+      $("#hintA").innerHTML = "<b>The string snaps.</b> That clue does not break his claim. Try another sticky note.";
+      setTimeout(() => { links.splice(links.indexOf(link), 1); selected = null; redrawA(); }, 700);
+    }
+  });
+
+  /* ---------- board B: matching as string ---------- */
+  const T3 = C.tasks.find(t => t.id === "T3"), M = T3.parts.find(p => p.type === "match");
+  const colors = ["#2c4a5e", "#7a2e3a", "#2f7d4f", "#9a6a00", "#5b4a87"];
+  let pick = null, ties = {}, checked = false;
+  const fr = ["-1.5deg", "1deg", "-0.6deg", "1.6deg", "-1deg"];
+  function drawB() {
+    $("#findings").innerHTML = M.items.map((it, i) => `<button type="button" class="pinned card-f ${pick === it.id ? "sel" : ""}" data-f="${it.id}" style="--r:${fr[i]}">
+      <span class="pin" style="--pin:#d33a2c"></span>${checked ? `<span class="mark">${ties[it.id] === M.correct[it.id] ? "✓" : "✗"}</span>` : ""}${it.text}</button>`).join("");
+    $("#targets").innerHTML = M.targets.map((t, i) => { const [code, ...rest] = t.text.split(" "); const name = t.text.replace(/^G\d · /, "");
+      return `<button type="button" class="pinned card-t" data-t="${t.id}" style="--r:${fr[4 - i]};--tc:${colors[i]}"><span class="pin" style="--pin:${colors[i]}"></span><small>Goal ${code.slice(1)}</small>${name.replace(/\s*\(p\.[^)]*\)/, "")}</button>`; }).join("");
+    document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { if (checked) return; pick = pick === b.dataset.f ? null : b.dataset.f; drawB(); }));
+    document.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => {
+      if (!pick || checked) return; ties[pick] = b.dataset.t; fresh = pick; pick = null; drawB(); }));
+    const all = M.items.every(it => ties[it.id]);
+    $("#checkB").disabled = !all || checked;
+    const q = s => document.querySelector(s);
+    yarn($("#yarnB"), Object.entries(ties).map(([f, t]) => ({
+      from: q(`[data-f="${f}"]`), to: q(`[data-t="${t}"]`), fresh: f === fresh,
+      cls: checked ? (M.correct[f] === t ? "ok" : "bad") : "red",
+      label: checked && M.correct[f] !== t ? "✗" : "" })));
+    fresh = null;
+  }
+  let fresh = null;
+  $("#checkB").addEventListener("click", () => {
+    checked = true; const right = M.items.filter(it => ties[it.id] === M.correct[it.id]).length;
+    $("#scoreB").hidden = false; $("#scoreB").textContent = `${right} / ${M.items.length} strings hold`;
+    drawB();
+  });
+  $("#resetB").addEventListener("click", () => { ties = {}; pick = null; checked = false; $("#scoreB").hidden = true; drawB(); });
+
+  /* ---------- tabs and resize ---------- */
+  document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === b));
+    $("#tab-a").hidden = b.dataset.tab !== "a"; $("#tab-b").hidden = b.dataset.tab !== "b";
+    b.dataset.tab === "a" ? redrawA() : drawB();
+  }));
+  let raf = 0;
+  addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { $("#tab-a").hidden ? drawB() : redrawA(); }); });
+  redrawA(); drawB();
+})();
+</script>
+</body>
+</html>
